@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register Patient — 6030 Health</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g50:#f0fdf4;--g100:#dcfce7;--g200:#bbf7d0;--g500:#22c55e;--g600:#16a34a;--g700:#15803d;--g800:#166534;--w:#fff;--n25:#fcfcfd;--n50:#f9fafb;--n100:#f3f4f6;--n200:#e5e7eb;--n300:#d1d5db;--n400:#9ca3af;--n500:#6b7280;--n600:#4b5563;--n700:#374151;--n800:#1f2937;--n900:#111827;--r50:#fef2f2;--r100:#fee2e2;--r500:#ef4444;--r600:#dc2626;--a50:#fffbeb;--a100:#fef3c7;--a500:#f59e0b;--a600:#d97706;--b50:#eff6ff;--b100:#dbeafe;--b500:#3b82f6;--b600:#2563eb;--sb:#0f1419;--sw:72px;--fd:'Plus Jakarta Sans',sans-serif;--fb:'DM Sans',sans-serif;--rs:6px;--rm:10px;--rl:14px;--rxl:20px;--rf:9999px;--sc:0 1px 3px rgba(0,0,0,.06),0 0 0 1px rgba(0,0,0,.03);--sl:0 10px 15px -3px rgba(0,0,0,.08),0 4px 6px -4px rgba(0,0,0,.04);--sxl:0 20px 25px -5px rgba(0,0,0,.08),0 8px 10px -6px rgba(0,0,0,.04);--eo:cubic-bezier(.16,1,.3,1);--es:cubic-bezier(.34,1.56,.64,1);--df:150ms;--dn:250ms;--ds:400ms}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-font-smoothing:antialiased}
+body{font-family:var(--fb);background:var(--n50);color:var(--n800);line-height:1.5;min-height:100vh;display:flex}
+button{cursor:pointer;font-family:inherit}input,select,textarea{font-family:inherit}a{text-decoration:none;color:inherit}
+
+.sidebar{width:var(--sw);min-height:100vh;background:var(--sb);display:flex;flex-direction:column;align-items:center;padding:20px 0;position:fixed;left:0;top:0;z-index:100;gap:4px}
+.slogo{width:42px;height:42px;background:var(--g700);border-radius:var(--rm);display:flex;align-items:center;justify-content:center;margin-bottom:24px}
+.slogo::after{content:'6H';font-family:var(--fd);font-weight:800;font-size:13px;color:#fff;letter-spacing:-.5px}
+.snav{display:flex;flex-direction:column;gap:4px;width:100%;padding:0 12px}
+.ni{width:48px;height:48px;border-radius:var(--rm);display:flex;align-items:center;justify-content:center;color:#6b7280;transition:all var(--dn) var(--eo);border:none;background:0 0;position:relative}
+.ni:hover{color:#d1d5db;background:rgba(255,255,255,.06)}.ni.on{background:var(--g700);color:#fff;box-shadow:0 2px 8px rgba(22,163,74,.3)}
+.ni svg{width:22px;height:22px}
+.ni .tt{position:absolute;left:60px;background:var(--n900);color:#fff;padding:6px 12px;border-radius:var(--rs);font-size:13px;font-weight:500;white-space:nowrap;pointer-events:none;opacity:0;transform:translateX(-4px);transition:all var(--df) var(--eo);z-index:200}
+.ni:hover .tt{opacity:1;transform:translateX(0)}
+.sbot{margin-top:auto;padding:0 12px}
+.sav{width:36px;height:36px;border-radius:var(--rf);background:var(--g600);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600;font-family:var(--fd);border:2px solid rgba(255,255,255,.15)}
+
+.main{margin-left:var(--sw);flex:1;min-height:100vh;display:flex;flex-direction:column}
+.topbar{height:64px;background:var(--w);border-bottom:1px solid var(--n200);display:flex;align-items:center;padding:0 32px;gap:16px;position:sticky;top:0;z-index:50}
+.tbc{display:flex;align-items:center;gap:8px;font-size:14px}.tbc a{color:var(--n400);transition:color var(--df)}.tbc a:hover{color:var(--n600)}.tbc .sep{color:var(--n300)}.tbc .cur{color:var(--n800);font-weight:600;font-family:var(--fd)}
+.tbr{margin-left:auto;display:flex;align-items:center;gap:12px}
+.tbs{display:flex;align-items:center;gap:8px;background:var(--n50);border:1px solid var(--n200);border-radius:var(--rf);padding:8px 16px;font-size:14px;color:var(--n400);cursor:pointer;transition:all var(--df);min-width:220px}.tbs:hover{border-color:var(--n300);background:var(--w)}.tbs svg{width:16px;height:16px;flex-shrink:0}.tbs kbd{margin-left:auto;font-size:11px;background:var(--w);border:1px solid var(--n200);border-radius:4px;padding:2px 6px;font-family:var(--fb);color:var(--n400)}
+.ib{width:38px;height:38px;border-radius:var(--rf);display:flex;align-items:center;justify-content:center;border:1px solid var(--n200);background:var(--w);color:var(--n500);transition:all var(--df);position:relative}.ib:hover{background:var(--n50);color:var(--n700)}.ib svg{width:18px;height:18px}
+.nd{position:absolute;top:8px;right:8px;width:8px;height:8px;background:var(--r500);border-radius:var(--rf);border:2px solid #fff}
+
+.pc{padding:28px 40px;flex:1;max-width:1120px;width:100%;margin:0 auto}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.pt{font-family:var(--fd);font-size:22px;font-weight:700;color:var(--n900);letter-spacing:-.3px}
+.ps{font-size:14px;color:var(--n500);margin-top:3px}
+.hs{display:flex;gap:24px}.hsi{text-align:center}.hsv{font-family:var(--fd);font-size:20px;font-weight:800;color:var(--n900);letter-spacing:-.5px}.hsv.grn{color:var(--g600)}.hsl{font-size:11px;color:var(--n400);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+
+.steps{display:flex;align-items:center;margin-bottom:28px}
+.step{display:flex;align-items:center;gap:10px;flex:1;position:relative}
+.step:not(:last-child)::after{content:'';flex:1;height:2px;background:var(--n200);margin:0 14px 0 10px;border-radius:1px;transition:background var(--ds) var(--eo)}
+.step.done:not(:last-child)::after{background:var(--g500)}
+.sn{width:34px;height:34px;border-radius:var(--rf);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:700;font-size:13px;flex-shrink:0;transition:all var(--dn) var(--eo);border:2px solid var(--n200);background:var(--w);color:var(--n400)}
+.step.on .sn{border-color:var(--g600);background:var(--g600);color:#fff;box-shadow:0 0 0 4px var(--g100)}
+.step.done .sn{border-color:var(--g500);background:var(--g500);color:#fff}
+.sl{font-size:13px;font-weight:500;color:var(--n400);white-space:nowrap;transition:color var(--dn)}
+.step.on .sl{color:var(--n800);font-weight:600}.step.done .sl{color:var(--g700)}
+
+.card{background:var(--w);border-radius:var(--rl);box-shadow:var(--sc);overflow:hidden;animation:cu .45s var(--eo)}
+@keyframes cu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.ch{padding:20px 32px;border-bottom:1px solid var(--n100);display:flex;align-items:center;gap:12px}
+.ci{width:40px;height:40px;border-radius:var(--rm);display:flex;align-items:center;justify-content:center;flex-shrink:0}.ci.grn{background:var(--g50);color:var(--g600)}.ci.blu{background:var(--b50);color:var(--b600)}.ci.amb{background:var(--a50);color:var(--a600)}.ci svg{width:20px;height:20px}
+.ct{font-family:var(--fd);font-size:16px;font-weight:700;color:var(--n900)}.cd{font-size:13px;color:var(--n500);margin-top:1px}
+.cb{padding:28px 32px 32px}
+
+.fg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px 24px}.fg3 .s2{grid-column:span 2}.fg3 .s3{grid-column:1/-1}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fl{font-size:13px;font-weight:600;color:var(--n700);font-family:var(--fd);display:flex;align-items:center;gap:4px}.fl .rq{color:var(--r500)}
+.fi,.fs,.ft{height:42px;border:1.5px solid var(--n200);border-radius:var(--rm);padding:0 13px;font-size:14px;color:var(--n800);background:var(--w);transition:all var(--df);outline:none;width:100%}
+.fi::placeholder{color:var(--n400)}.fi:hover,.fs:hover,.ft:hover{border-color:var(--n300)}
+.fi:focus,.fs:focus,.ft:focus{border-color:var(--g500);box-shadow:0 0 0 3px var(--g100)}
+.fi.err,.fs.err{border-color:var(--r500);box-shadow:0 0 0 3px var(--r100)}
+.fs{appearance:none;cursor:pointer;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%239ca3af' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 6L8 9.5 11.5 6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.ft{height:auto;min-height:80px;padding:12px 13px;resize:vertical;line-height:1.5}
+.fh{font-size:12px;color:var(--n400)}
+.fe{font-size:12px;color:var(--r600);display:flex;align-items:center;gap:4px;animation:fi .2s ease}.fe svg{width:14px;height:14px;flex-shrink:0}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.ab{display:inline-flex;align-items:center;background:var(--g50);color:var(--g700);font-size:11px;font-weight:600;padding:2px 9px;border-radius:var(--rf);margin-left:6px;animation:bp .3s var(--es)}
+@keyframes bp{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+
+.dv{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:4px 0}.dv::before,.dv::after{content:'';flex:1;height:1px;background:var(--n200)}.dv span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--n400);font-family:var(--fd)}
+
+.phs{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:24px;padding:20px 24px;background:var(--n25);border:1.5px solid var(--n100);border-radius:var(--rl)}
+.phb{display:flex;flex-direction:column;align-items:center;gap:12px}
+.php{width:100px;height:100px;border-radius:var(--rxl);background:var(--n100);display:flex;align-items:center;justify-content:center;color:var(--n400);overflow:hidden;border:3px solid var(--n200);transition:border-color var(--df)}.php img{width:100%;height:100%;object-fit:cover}.php svg{width:36px;height:36px}.php.has{border-color:#86efac}
+.pha{display:flex;gap:6px}.phh{font-size:11px;color:var(--n400);text-align:center}
+.pff{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;align-content:start}
+
+.bs{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:var(--rm);font-size:12px;font-weight:600;border:1.5px solid var(--n200);background:var(--w);color:var(--n600);transition:all var(--df)}.bs:hover{border-color:var(--n300);background:var(--n50)}.bs.pri{border-color:var(--g600);background:var(--g600);color:#fff}.bs.pri:hover{background:var(--g700)}.bs.dan{color:var(--r600)}.bs.dan:hover{background:var(--r50);border-color:#fecaca}.bs svg{width:14px;height:14px}
+
+.cf{display:flex;align-items:center;justify-content:space-between;padding:16px 32px;border-top:1px solid var(--n100);background:var(--n25)}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 22px;border-radius:var(--rm);font-size:14px;font-weight:600;font-family:var(--fd);border:1.5px solid transparent;transition:all var(--df);outline:none}.btn svg{width:17px;height:17px}
+.bp{background:var(--g600);color:#fff;border-color:var(--g600)}.bp:hover{background:var(--g700);border-color:var(--g700);box-shadow:0 2px 8px rgba(22,163,74,.25)}.bp:active{transform:scale(.98)}
+.bsc{background:var(--w);color:var(--n700);border-color:var(--n200)}.bsc:hover{background:var(--n50);border-color:var(--n300)}
+.bg{background:0 0;color:var(--n500);border-color:transparent}.bg:hover{color:var(--n700);background:var(--n100)}
+
+.mbg{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:1000;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity var(--dn);backdrop-filter:blur(4px)}.mbg.show{opacity:1;visibility:visible}
+.mdl{background:var(--w);border-radius:var(--rxl);box-shadow:var(--sxl);max-width:560px;width:90%;max-height:85vh;overflow-y:auto;transform:scale(.95) translateY(10px);transition:transform var(--dn) var(--es)}.mbg.show .mdl{transform:scale(1) translateY(0)}
+.mh{padding:24px 28px 16px;display:flex;align-items:flex-start;gap:14px}
+.mi{width:44px;height:44px;border-radius:var(--rf);display:flex;align-items:center;justify-content:center;flex-shrink:0}.mi.wn{background:var(--a100);color:var(--a600)}.mi svg{width:22px;height:22px}
+.mtl{font-family:var(--fd);font-size:18px;font-weight:700;color:var(--n900)}.msu{font-size:14px;color:var(--n500);margin-top:4px}
+.mx{margin-left:auto;width:32px;height:32px;border-radius:var(--rf);display:flex;align-items:center;justify-content:center;border:none;background:0 0;color:var(--n400);transition:all var(--df)}.mx:hover{background:var(--n100);color:var(--n600)}.mx svg{width:18px;height:18px}
+.mbd{padding:0 28px 24px}.mft{padding:16px 28px;border-top:1px solid var(--n100);display:flex;justify-content:flex-end;gap:10px}
+
+.dp{background:var(--n50);border:1.5px solid var(--n200);border-radius:var(--rm);padding:16px;margin-bottom:12px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all var(--df)}.dp:hover{border-color:var(--g500);background:var(--g50)}
+.da{width:44px;height:44px;border-radius:var(--rf);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;font-family:var(--fd);flex-shrink:0}
+.di{flex:1}.dn{font-weight:600;color:var(--n900);font-size:14px}.dm{font-size:13px;color:var(--n500);margin-top:2px}
+.dpc{font-size:12px;font-weight:600;padding:4px 10px;border-radius:var(--rf);background:var(--a100);color:var(--a600)}
+
+.sw{text-align:center;padding:52px 32px;animation:cu .5s var(--eo)}
+.sic{width:72px;height:72px;background:var(--g100);border-radius:var(--rf);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;color:var(--g600);animation:pp .6s var(--es)}
+@keyframes pp{0%{transform:scale(0)}60%{transform:scale(1.15)}100%{transform:scale(1)}}.sic svg{width:36px;height:36px}
+.sh{font-family:var(--fd);font-size:22px;font-weight:700;color:var(--n900);margin-bottom:6px}
+.ssu{font-size:14px;color:var(--n500);margin-bottom:20px}
+.mrn{display:inline-flex;align-items:center;gap:8px;background:var(--n50);border:1.5px solid var(--n200);border-radius:var(--rm);padding:10px 24px;font-family:var(--fd);font-size:18px;font-weight:700;color:var(--n800);letter-spacing:.5px;margin-bottom:28px;cursor:pointer;transition:all var(--df)}.mrn:hover{background:var(--g50);border-color:#86efac}.mrn svg{width:18px;height:18px;color:var(--n400)}
+.sbt{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+.toasts{position:fixed;top:20px;right:20px;z-index:2000;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--n900);color:#fff;padding:14px 20px;border-radius:var(--rm);font-size:14px;font-weight:500;display:flex;align-items:center;gap:10px;box-shadow:var(--sl);animation:ti .4s var(--es);max-width:400px}
+@keyframes ti{from{opacity:0;transform:translateX(20px) scale(.95)}to{opacity:1;transform:translateX(0) scale(1)}}
+.toast svg{width:18px;height:18px;flex-shrink:0}.toast.ok svg{color:var(--g500)}.toast.bad svg{color:var(--r500)}.toast.warn svg{color:var(--a500)}
+
+.hidden{display:none!important}
+@media(max-width:900px){.fg3{grid-template-columns:1fr 1fr}.fg3 .s2{grid-column:1/-1}.phs{grid-template-columns:1fr}.hs{display:none}}
+@media(max-width:640px){.sidebar{display:none}.main{margin-left:0}.pc{padding:20px 16px}.fg3{grid-template-columns:1fr}.pff{grid-template-columns:1fr}.cb{padding:20px 16px}.ch{padding:16px}.cf{padding:12px 16px;flex-direction:column-reverse;gap:10px}.cf .btn{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="slogo"></div>
+  <nav class="snav">
+    <button class="ni on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="tt">Patients</span></button>
+    <button class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg><span class="tt">Queue</span></button>
+    <button class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span class="tt">Clinical</span></button>
+    <button class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span class="tt">Billing</span></button>
+    <button class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="tt">Reports</span></button>
+    <button class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="tt">Settings</span></button>
+  </nav>
+  <div class="sbot"><div class="sav">AO</div></div>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <div class="tbc"><a href="#">Patients</a><span class="sep">/</span><span class="cur">Register New Patient</span></div>
+    <div class="tbr">
+      <div class="tbs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Search patients…<kbd>⌘K</kbd></div>
+      <button class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="nd"></span></button>
+    </div>
+  </header>
+
+  <div class="pc">
+    <div class="ph" id="pgH">
+      <div><h1 class="pt">Register New Patient</h1><p class="ps">Enter patient information to create a new medical record</p></div>
+      <div class="hs">
+        <div class="hsi"><div class="hsv grn">12</div><div class="hsl">New Today</div></div>
+        <div class="hsi"><div class="hsv">47</div><div class="hsl">Total Visits</div></div>
+        <div class="hsi"><div class="hsv">8</div><div class="hsl">In Queue</div></div>
+      </div>
+    </div>
+
+    <div class="steps" id="stBar">
+      <div class="step on" data-s="1"><div class="sn">1</div><span class="sl">Personal Details</span></div>
+      <div class="step" data-s="2"><div class="sn">2</div><span class="sl">Contact & Address</span></div>
+      <div class="step" data-s="3"><div class="sn">3</div><span class="sl">Next of Kin</span></div>
+    </div>
+    <!-- STEP 1 -->
+    <div class="card" id="s1">
+      <div class="ch"><div class="ci grn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div><div class="ct">Personal Details</div><div class="cd">Basic patient identification information</div></div></div>
+      <div class="cb"><div class="fg3">
+        <div class="phs" id="phArea">
+          <div class="phb">
+            <div class="php" id="phPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+            <div class="pha">
+              <label class="bs pri" for="phIn" style="cursor:pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Upload</label>
+              <input type="file" id="phIn" accept="image/jpeg,image/png" style="display:none">
+              <button class="bs" onclick="toast('Camera requires HTTPS','warn')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Camera</button>
+              <button class="bs dan hidden" id="rmPh" onclick="rmPhoto()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            </div>
+            <div class="phh">JPG/PNG · Max 5MB</div>
+          </div>
+          <div class="pff">
+            <div class="fg"><label class="fl">First Name <span class="rq">*</span></label><input class="fi" id="firstName" placeholder="e.g. Adebayo"></div>
+            <div class="fg"><label class="fl">Last Name <span class="rq">*</span></label><input class="fi" id="lastName" placeholder="e.g. Ogundimu"></div>
+            <div class="fg"><label class="fl">Middle Name</label><input class="fi" id="middleName" placeholder="Optional"></div>
+            <div class="fg"><label class="fl">Title</label><select class="fs" id="title"><option value="">Select</option><option>Mr</option><option>Mrs</option><option>Miss</option><option>Dr</option><option>Chief</option><option>Alhaji</option><option>Alhaja</option></select></div>
+          </div>
+        </div>
+        <div class="dv"><span>Identity</span></div>
+        <div class="fg"><label class="fl">Date of Birth <span class="rq">*</span> <span class="ab hidden" id="ageBdg"></span></label><input class="fi" id="dob" type="date" max=""></div>
+        <div class="fg"><label class="fl">Gender <span class="rq">*</span></label><select class="fs" id="gender"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+        <div class="fg"><label class="fl">Marital Status</label><select class="fs" id="marital"><option value="">Select status</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select></div>
+        <div class="fg"><label class="fl">Blood Group</label><select class="fs" id="blood"><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+        <div class="fg"><label class="fl">Nationality</label><input class="fi" id="nationality" value="Nigerian" placeholder="e.g. Nigerian"></div>
+        <div class="fg"><label class="fl">Religion</label><select class="fs" id="religion"><option value="">Select</option><option>Christianity</option><option>Islam</option><option>Traditional</option><option>Other</option><option>Prefer not to say</option></select></div>
+        <div class="dv"><span>Occupation</span></div>
+        <div class="fg s2"><label class="fl">Occupation</label><input class="fi" id="occupation" placeholder="e.g. Civil Engineer, Teacher, Trader"></div>
+        <div class="fg"><label class="fl">Employer</label><input class="fi" id="employer" placeholder="e.g. Federal Ministry of Works"></div>
+      </div></div>
+      <div class="cf">
+        <button class="btn bg" onclick="confirmCancel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Cancel</button>
+        <button class="btn bp" onclick="go(2)">Continue<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="card hidden" id="s2">
+      <div class="ch"><div class="ci blu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><div class="ct">Contact & Address</div><div class="cd">How to reach the patient and their location</div></div></div>
+      <div class="cb"><div class="fg3">
+        <div class="fg"><label class="fl">Phone Number <span class="rq">*</span></label><input class="fi" id="phone" type="tel" placeholder="e.g. 08012345678"><span class="fh">Nigerian format: 080XXXXXXXX or +234XXXXXXXXXX</span></div>
+        <div class="fg"><label class="fl">Alt. Phone</label><input class="fi" id="phone2" type="tel" placeholder="Secondary number (optional)"></div>
+        <div class="fg"><label class="fl">Email Address</label><input class="fi" id="email" type="email" placeholder="e.g. patient@email.com"></div>
+        <div class="dv"><span>Address</span></div>
+        <div class="fg s2"><label class="fl">Street Address <span class="rq">*</span></label><input class="fi" id="address" placeholder="e.g. 24 Allen Avenue"></div>
+        <div class="fg"><label class="fl">Landmark</label><input class="fi" id="landmark" placeholder="e.g. Opposite GTBank"></div>
+        <div class="fg"><label class="fl">City / Town <span class="rq">*</span></label><input class="fi" id="city" placeholder="e.g. Ikeja"></div>
+        <div class="fg"><label class="fl">LGA</label><input class="fi" id="lga" placeholder="e.g. Ikeja LGA"></div>
+        <div class="fg"><label class="fl">State <span class="rq">*</span></label><select class="fs" id="state"><option value="">Select state</option><option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option><option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option><option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option><option>Ekiti</option><option>Enugu</option><option>FCT Abuja</option><option>Gombe</option><option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option><option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option><option>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option><option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option><option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option><option>Zamfara</option></select></div>
+      </div></div>
+      <div class="cf">
+        <button class="btn bsc" onclick="go(1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>Back</button>
+        <button class="btn bp" onclick="go(3)">Continue<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="card hidden" id="s3">
+      <div class="ch"><div class="ci amb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><div class="ct">Next of Kin</div><div class="cd">Emergency contact information</div></div></div>
+      <div class="cb"><div class="fg3">
+        <div class="fg"><label class="fl">Full Name <span class="rq">*</span></label><input class="fi" id="nokName" placeholder="e.g. Ngozi Ogundimu"></div>
+        <div class="fg"><label class="fl">Relationship <span class="rq">*</span></label><select class="fs" id="nokRel"><option value="">Select relationship</option><option>Spouse</option><option>Parent</option><option>Child</option><option>Sibling</option><option>Other Relative</option><option>Friend</option><option>Guardian</option></select></div>
+        <div class="fg"><label class="fl">Phone Number <span class="rq">*</span></label><input class="fi" id="nokPhone" type="tel" placeholder="e.g. 08098765432"></div>
+        <div class="fg"><label class="fl">Email</label><input class="fi" id="nokEmail" type="email" placeholder="Optional"></div>
+        <div class="fg s2"><label class="fl">Address</label><input class="fi" id="nokAddr" placeholder="If different from patient's address"></div>
+      </div></div>
+      <div class="cf">
+        <button class="btn bsc" onclick="go(2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>Back</button>
+        <button class="btn bp" onclick="submit()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>Register Patient</button>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="card hidden" id="sOk">
+      <div class="sw">
+        <div class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <h2 class="sh">Patient Registered Successfully</h2>
+        <p class="ssu">A medical record number has been generated</p>
+        <div class="mrn" id="mrnBox" onclick="copyMrn()" title="Click to copy">
+          <span id="mrnTxt">6030-LUTH-004281</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </div>
+        <div class="sbt">
+          <button class="btn bp" onclick="toast('Opening patient profile...','ok')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>View Profile</button>
+          <button class="btn bsc" onclick="toast('Opening check-in dialog...','ok')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>Check In to Queue</button>
+          <button class="btn bsc" onclick="toast('Generating patient ID card...','ok')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print ID Card</button>
+          <button class="btn bg" onclick="location.reload()">Register Another</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DUPLICATE MODAL -->
+<div class="mbg" id="dupM">
+  <div class="mdl">
+    <div class="mh">
+      <div class="mi wn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+      <div><div class="mtl">Possible Duplicate Found</div><div class="msu">We found existing patients matching the information entered</div></div>
+      <button class="mx" onclick="closeM()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="mbd" id="dupR"></div>
+    <div class="mft">
+      <button class="btn bg" onclick="closeM()">Cancel</button>
+      <button class="btn bsc" onclick="overrideDup()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Register Anyway</button>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="tC"></div>
+
+<script>
+let cur = 1, dirty = false;
+document.getElementById('dob').max = new Date().toISOString().split('T')[0];
+
+// ═══ STEP NAV ═══
+function go(s) {
+  if (s > cur && !validate(cur)) return;
+  const steps = document.querySelectorAll('.step');
+  document.querySelectorAll('.card[id^="s"]').forEach(c => { if (/^s\d$/.test(c.id)) c.classList.add('hidden'); });
+  document.getElementById('s' + s).classList.remove('hidden');
+  steps.forEach((st, i) => {
+    const n = i + 1;
+    st.classList.remove('on', 'done');
+    if (n === s) st.classList.add('on');
+    else if (n < s) st.classList.add('done');
+    st.querySelector('.sn').innerHTML = n < s
+      ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>'
+      : n;
+  });
+  cur = s;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ═══ VALIDATION ═══
+function validate(s) {
+  clrErr();
+  let ok = true;
+  if (s === 1) {
+    if (!v('firstName')) { err('firstName', 'First name is required'); ok = false; }
+    if (!v('lastName')) { err('lastName', 'Last name is required'); ok = false; }
+    if (!v('dob')) { err('dob', 'Date of birth is required'); ok = false; }
+    if (!v('gender')) { err('gender', 'Please select a gender'); ok = false; }
+  } else if (s === 2) {
+    const ph = v('phone');
+    if (!ph) { err('phone', 'Phone number is required'); ok = false; }
+    else if (!/^(\+234|0)[789]\d{9}$/.test(ph.replace(/\s/g, ''))) { err('phone', 'Enter a valid Nigerian phone number'); ok = false; }
+    if (!v('address')) { err('address', 'Address is required'); ok = false; }
+    if (!v('city')) { err('city', 'City is required'); ok = false; }
+    if (!v('state')) { err('state', 'Please select a state'); ok = false; }
+  } else if (s === 3) {
+    if (!v('nokName')) { err('nokName', 'Next of kin name is required'); ok = false; }
+    if (!v('nokRel')) { err('nokRel', 'Relationship is required'); ok = false; }
+    if (!v('nokPhone')) { err('nokPhone', 'Next of kin phone is required'); ok = false; }
+  }
+  if (!ok) toast('Please fix the highlighted fields', 'bad');
+  return ok;
+}
+function v(id) { return document.getElementById(id).value.trim(); }
+function err(id, msg) {
+  const el = document.getElementById(id);
+  el.classList.add('err');
+  const d = document.createElement('div');
+  d.className = 'fe';
+  d.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>' + msg;
+  el.parentElement.appendChild(d);
+}
+function clrErr() {
+  document.querySelectorAll('.fi.err,.fs.err').forEach(e => e.classList.remove('err'));
+  document.querySelectorAll('.fe').forEach(e => e.remove());
+}
+
+// ═══ AGE CALC ═══
+document.getElementById('dob').addEventListener('change', function() {
+  const b = document.getElementById('ageBdg');
+  if (!this.value) { b.classList.add('hidden'); return; }
+  const t = new Date(), d = new Date(this.value);
+  let y = t.getFullYear() - d.getFullYear(), m = t.getMonth() - d.getMonth();
+  if (m < 0 || (m === 0 && t.getDate() < d.getDate())) { y--; m += 12; }
+  if (t.getDate() < d.getDate()) m--;
+  if (m < 0) m = 0;
+  b.textContent = y < 1 ? m + ' month' + (m !== 1 ? 's' : '') + ' old'
+    : y < 5 ? y + ' yr' + (y !== 1 ? 's' : '') + ' ' + m + ' mo'
+    : y + ' years old';
+  b.classList.remove('hidden');
+});
+
+// ═══ PHOTO ═══
+const phIn = document.getElementById('phIn'), phPrev = document.getElementById('phPrev'), rmPh = document.getElementById('rmPh');
+phIn.addEventListener('change', function() {
+  const f = this.files[0]; if (!f) return;
+  if (!['image/jpeg','image/png'].includes(f.type)) { toast('Only JPG/PNG accepted','bad'); return; }
+  if (f.size > 5e6) { toast('Photo must be under 5MB','bad'); return; }
+  const r = new FileReader();
+  r.onload = e => { phPrev.innerHTML = '<img src="'+e.target.result+'" alt="Photo">'; phPrev.classList.add('has'); rmPh.classList.remove('hidden'); dirty = true; };
+  r.readAsDataURL(f);
+});
+document.getElementById('phArea').addEventListener('dragover', e => { e.preventDefault(); });
+document.getElementById('phArea').addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files.length) { phIn.files = e.dataTransfer.files; phIn.dispatchEvent(new Event('change')); }});
+function rmPhoto() {
+  phPrev.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+  phPrev.classList.remove('has'); phIn.value = ''; rmPh.classList.add('hidden');
+}
+
+// ═══ DIRTY TRACKING ═══
+document.querySelectorAll('.fi,.fs,.ft').forEach(el => { el.addEventListener('input', () => dirty = true); el.addEventListener('change', () => dirty = true); });
+function confirmCancel() {
+  if (dirty) { if (confirm('You have unsaved changes. Discard and leave?')) { toast('Registration cancelled','warn'); }}
+  else toast('Registration cancelled','warn');
+}
+
+// ═══ SUBMIT ═══
+function submit() {
+  if (!validate(3)) return;
+  const fn = v('firstName'), ln = v('lastName');
+  if (fn.toLowerCase().includes('adebayo') || ln.toLowerCase().includes('akinwale')) { showDup(fn, ln); return; }
+  complete();
+}
+function showDup(fn, ln) {
+  document.getElementById('dupR').innerHTML =
+    '<div class="dp" onclick="toast(\'Opening existing patient...\',\'ok\');closeM()"><div class="da" style="background:var(--g100);color:var(--g700)">AA</div><div class="di"><div class="dn">Adebayo Akinwale</div><div class="dm">MRN-2024-001847 · Male · 34 yrs · 08023456789</div></div><span class="dpc">88% match</span></div>' +
+    '<div class="dp" onclick="toast(\'Opening existing patient...\',\'ok\');closeM()"><div class="da" style="background:var(--b100);color:var(--b600)">AO</div><div class="di"><div class="dn">Adebayo Okonkwo</div><div class="dm">MRN-2024-002890 · Male · 41 yrs · 07034567890</div></div><span class="dpc">62% match</span></div>' +
+    '<p style="font-size:13px;color:var(--n500);margin-top:16px">Click a patient to view their record, or <strong>Register Anyway</strong> if this is a new patient.</p>';
+  document.getElementById('dupM').classList.add('show');
+}
+function overrideDup() { closeM(); toast('Duplicate override confirmed','warn'); setTimeout(complete, 600); }
+function closeM() { document.getElementById('dupM').classList.remove('show'); }
+document.getElementById('dupM').addEventListener('click', function(e) { if (e.target === this) closeM(); });
+
+function complete() {
+  ['s1','s2','s3'].forEach(id => document.getElementById(id).classList.add('hidden'));
+  document.getElementById('stBar').classList.add('hidden');
+  document.getElementById('pgH').classList.add('hidden');
+  const seq = String(Math.floor(Math.random() * 9000) + 1000).padStart(6, '0');
+  document.getElementById('mrnTxt').textContent = '6030-LUTH-' + seq;
+  document.getElementById('sOk').classList.remove('hidden');
+  dirty = false;
+  toast('Patient registered successfully!', 'ok');
+}
+
+function copyMrn() {
+  const t = document.getElementById('mrnTxt').textContent;
+  navigator.clipboard?.writeText(t).then(() => toast('MRN copied: ' + t, 'ok')).catch(() => toast('MRN: ' + t, 'ok'));
+}
+
+// ═══ TOAST ═══
+function toast(msg, type) {
+  const c = document.getElementById('tC'), t = document.createElement('div');
+  t.className = 'toast ' + (type || '');
+  const icons = {
+    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+    bad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+    warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
+  };
+  t.innerHTML = (icons[type] || icons.warn) + '<span>' + msg + '</span>';
+  c.appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(20px)'; t.style.transition = 'all .3s'; setTimeout(() => t.remove(), 300); }, 4000);
+}
+
+// ═══ KEYBOARD ═══
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); toast('Search — Coming soon','warn'); }
+  if (e.key === 'Escape') closeM();
+});
+window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; }});
+</script>
+</body>
+</html>
